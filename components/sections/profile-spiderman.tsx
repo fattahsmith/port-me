@@ -20,7 +20,7 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 const ORIGINAL_SRC = "/images/profile/profile-original.jpg";
-const SPIDERMAN_SRC = "/images/profile/profile-spiderman.jpg";
+const SPIDERMAN_SRC = "/images/profile/ .jpg";
 const SPIDERMAN_FALLBACK = "/images/profile/profile-spiderman-placeholder.svg";
 
 interface Props {

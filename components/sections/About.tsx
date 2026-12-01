@@ -128,7 +128,7 @@ export function About() {
                 </div>
               </div>
               <Link
-                href="https://open.spotify.com/playlist/0FQkXaTYjIipukXBgWH33A"
+                href="https://open.spotify.com/playlist/3HGQVXEwV1qWBx3fjrqy44?si=kAg6NMj2Ql-6AK-GjYAeQA&utm_source=copy-link&sci=spotify%3Acard-config%3A74joS0AAA5QmNoaXjpAdc4"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 border-[2.5px] border-border bg-background px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide brutal-shadow-sm transition-transform hover:-translate-y-0.5 focus-brutal shrink-0"
@@ -144,7 +144,7 @@ export function About() {
               </p>
               <iframe
                 title="Spotify playlist — A Little Soundtrack of My Life"
-                src="https://open.spotify.com/embed/playlist/0FQkXaTYjIipukXBgWH33A?utm_source=generator&theme=0"
+                src="https://open.spotify.com/embed/playlist/3HGQVXEwV1qWBx3fjrqy44?utm_source=generator&theme=0"
                 width="100%"
                 height="352"
                 frameBorder="0"
