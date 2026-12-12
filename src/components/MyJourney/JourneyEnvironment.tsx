@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { JOURNEY_WORLD_CONFIG } from "./journeyData";
+import { JOURNEY_WORLD_CONFIG, journeyMilestones } from "./journeyData";
 
 interface JourneyEnvironmentProps {
   cloudsRef: React.RefObject<HTMLDivElement | null>;
@@ -13,7 +13,7 @@ interface JourneyEnvironmentProps {
   children: React.ReactNode;
 }
 
-const W = JOURNEY_WORLD_CONFIG.worldWidthPercent; // 260
+const W = JOURNEY_WORLD_CONFIG.worldWidthPercent; // 330
 const toWorldPct = (stageX: number) => `${(stageX / W) * 100}%`;
 
 function PixelCloud({
@@ -98,6 +98,79 @@ function PixelBush({ className }: { className?: string }) {
       <rect x="2" y="3" width="7" height="2" fill="var(--j-leaf-light)" />
       <rect x="1" y="7" width="12" height="1" fill="var(--j-outline)" opacity="0.25" />
     </svg>
+  );
+}
+
+function VocationalSchoolBuilding({ active }: { active: boolean }) {
+  return (
+    <div className="relative flex flex-col items-center">
+      {/* Pixel Signboard */}
+      <div
+        className={`mb-1 border-[2px] border-border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider shadow-[2px_2px_0_0_var(--shadow)] transition-colors duration-300 ${
+          active
+            ? "bg-[#9fd8ff] text-[#111111]"
+            : "bg-card text-foreground/80"
+        }`}
+      >
+        SMK TELKOM DU
+      </div>
+
+      {/* Minimal Pixel Vocational School SVG */}
+      <svg
+        viewBox="0 0 64 48"
+        className="h-[120px] w-[158px] sm:h-[152px] sm:w-[200px]"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        {/* Ground shadow */}
+        <rect x="2" y="47" width="60" height="1" fill="rgba(17,17,17,0.22)" />
+
+        {/* Flagpole on left yard */}
+        <rect x="3" y="15" width="1" height="32" fill="var(--j-outline)" />
+        <rect x="4" y="16" width="5" height="2" fill="#ea4335" />
+        <rect x="4" y="18" width="5" height="2" fill="#f7f6f2" />
+
+        {/* Pitched Vocational School Roof */}
+        <rect x="12" y="7" width="42" height="3" fill="#465c7a" />
+        <rect x="8" y="10" width="50" height="3" fill="#374963" />
+        <rect x="6" y="12" width="54" height="2" fill="var(--j-outline)" />
+
+        {/* Main School Facade */}
+        <rect x="8" y="14" width="50" height="32" fill="var(--j-outline)" />
+        <rect x="9" y="15" width="48" height="30" fill="var(--j-wall-light)" />
+        <rect x="51" y="15" width="6" height="30" fill="var(--j-wall-mid)" />
+
+        {/* Upper Classroom & RPL Banner */}
+        <rect x="25" y="16" width="16" height="5" fill="var(--j-outline)" />
+        <rect x="26" y="17" width="14" height="3" fill={active ? "#9fd8ff" : "var(--j-wall-dark)"} />
+        <rect x="29" y="18" width="8" height="1" fill="#17171a" />
+
+        {/* Left Computer Lab Window (showing pixel monitor & code lines) */}
+        <rect x="12" y="23" width="14" height="11" fill="var(--j-outline)" />
+        <rect x="13" y="24" width="12" height="9" fill="var(--j-window-glow)" opacity="0.9" />
+        <rect x="14" y="30" width="10" height="3" fill="var(--j-wall-dark)" />
+        <rect x="16" y="26" width="6" height="4" fill="var(--j-outline)" />
+        <rect x="17" y="27" width="4" height="2" fill={active ? "#9fd8ff" : "#5cb8f5"} />
+
+        {/* Right Classroom Window */}
+        <rect x="40" y="23" width="11" height="11" fill="var(--j-outline)" />
+        <rect x="41" y="24" width="9" height="9" fill="var(--j-window)" />
+        <rect x="45" y="24" width="1" height="9" fill="var(--j-outline)" opacity="0.45" />
+        <rect x="41" y="28" width="9" height="1" fill="var(--j-outline)" opacity="0.45" />
+
+        {/* School Entrance Porch & Door */}
+        <rect x="27" y="24" width="12" height="21" fill="var(--j-wall-mid)" />
+        <rect x="28" y="25" width="10" height="20" fill="var(--j-outline)" />
+        <rect x="29" y="26" width="8" height="19" fill="var(--j-roof)" />
+        <rect x="33" y="26" width="1" height="19" fill="var(--j-outline)" />
+        <rect x="30" y="28" width="2" height="6" fill="var(--j-window)" />
+        <rect x="34" y="28" width="2" height="6" fill="var(--j-window)" />
+
+        {/* Entrance Steps & Pathway */}
+        <rect x="24" y="45" width="18" height="2" fill="var(--j-wall-mid)" />
+        <rect x="22" y="46" width="22" height="1" fill="var(--j-path-edge)" />
+      </svg>
+    </div>
   );
 }
 
@@ -353,27 +426,30 @@ export function JourneyEnvironment({
       {/* Parallax Layer 1: Soft Clouds (slowest) */}
       <div
         ref={cloudsRef}
-        className="pointer-events-none absolute inset-y-0 left-0 w-[140%] will-change-transform"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[160%] will-change-transform"
         aria-hidden="true"
       >
-        <div className="journey-cloud-drift-slow absolute top-5 left-[10%]">
+        <div className="journey-cloud-drift-slow absolute top-5 left-[8%]">
           <PixelCloud scale={1.1} />
         </div>
-        <div className="journey-cloud-drift-med absolute top-11 left-[36%]">
+        <div className="journey-cloud-drift-med absolute top-11 left-[28%]">
           <PixelCloud scale={0.85} />
         </div>
-        <div className="journey-cloud-drift-slow absolute top-4 left-[62%] hidden sm:block">
+        <div className="journey-cloud-drift-slow absolute top-4 left-[50%] hidden sm:block">
           <PixelCloud scale={1.15} />
         </div>
-        <div className="journey-cloud-drift-med absolute top-12 left-[84%]">
-          <PixelCloud scale={0.9} />
+        <div className="journey-cloud-drift-med absolute top-10 left-[72%]">
+          <PixelCloud scale={0.95} />
+        </div>
+        <div className="journey-cloud-drift-slow absolute top-6 left-[90%] hidden md:block">
+          <PixelCloud scale={1.05} />
         </div>
       </div>
 
       {/* Parallax Layer 2: Distant Hills & Mountains (0.45x speed) */}
       <div
         ref={hillsRef}
-        className="pointer-events-none absolute bottom-[40px] sm:bottom-[44px] left-0 w-[180%] will-change-transform"
+        className="pointer-events-none absolute bottom-[40px] sm:bottom-[44px] left-0 w-[220%] will-change-transform"
         aria-hidden="true"
       >
         <svg
@@ -427,7 +503,7 @@ export function JourneyEnvironment({
           />
         </div>
 
-        {/* Start Signpost */}
+        {/* Start Signpost & School Entrance Gate */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
           style={{ left: toWorldPct(6) }}
@@ -444,32 +520,46 @@ export function JourneyEnvironment({
           </div>
         </div>
 
-        {/* Scenic Trees & Bushes bridging environments naturally */}
+        {/* Vocational School Entrance Pillars */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
-          style={{ left: toWorldPct(26) }}
+          style={{ left: toWorldPct(32) }}
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 18 22"
+            className="h-[52px] w-[42px] sm:h-[62px] sm:w-[50px]"
+            shapeRendering="crispEdges"
+          >
+            <rect x="2" y="7" width="4" height="15" fill="var(--j-outline)" />
+            <rect x="3" y="8" width="2" height="13" fill="var(--j-wall-mid)" />
+            <rect x="12" y="7" width="4" height="15" fill="var(--j-outline)" />
+            <rect x="13" y="8" width="2" height="13" fill="var(--j-wall-mid)" />
+            <rect x="1" y="4" width="16" height="4" fill="var(--j-outline)" />
+            <rect x="2" y="5" width="14" height="2" fill="#9fd8ff" />
+          </svg>
+        </div>
+
+        {/* Trees & Bushes before SMK */}
+        <div
+          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
+          style={{ left: toWorldPct(48) }}
         >
           <PixelTree variant="round" />
         </div>
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] hidden md:block -translate-x-1/2"
-          style={{ left: toWorldPct(44) }}
+          style={{ left: toWorldPct(60) }}
         >
           <PixelBush />
         </div>
-        <div
-          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] hidden sm:block -translate-x-1/2"
-          style={{ left: toWorldPct(58) }}
-        >
-          <PixelTree variant="pine" />
-        </div>
 
-        {/* Transition 1 -> 2 */}
+        {/* Transition 1 -> 2 (SMK -> Lab Akselerasi) */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
           style={{ left: toWorldPct(122) }}
         >
-          <PixelTree variant="round" />
+          <PixelTree variant="pine" />
         </div>
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] hidden md:block -translate-x-1/2"
@@ -478,12 +568,12 @@ export function JourneyEnvironment({
           <PixelBush />
         </div>
 
-        {/* Transition 2 -> 3 */}
+        {/* Transition 2 -> 3 (Lab Akselerasi -> UNESA) */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
-          style={{ left: toWorldPct(194) }}
+          style={{ left: toWorldPct(192) }}
         >
-          <PixelTree variant="pine" />
+          <PixelTree variant="round" />
         </div>
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] hidden md:block -translate-x-1/2"
@@ -492,28 +582,50 @@ export function JourneyEnvironment({
           <PixelBush />
         </div>
 
-        {/* MILESTONE 01: Lab Akselerasi Mojokerto Office */}
+        {/* Transition 3 -> 4 (UNESA -> GDGOC Studio) */}
         <div
-          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] z-10 -translate-x-1/2"
-          style={{ left: toWorldPct(98) }}
+          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] -translate-x-1/2"
+          style={{ left: toWorldPct(264) }}
         >
-          <OfficeBuilding active={activeMilestoneIndex === 0} />
+          <PixelTree variant="pine" />
+        </div>
+        <div
+          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] hidden md:block -translate-x-1/2"
+          style={{ left: toWorldPct(274) }}
+        >
+          <PixelBush />
         </div>
 
-        {/* MILESTONE 02: Universitas Negeri Surabaya (UNESA) */}
+        {/* MILESTONE 01: SMK Telekomunikasi Darul Ulum Jombang */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] z-10 -translate-x-1/2"
-          style={{ left: toWorldPct(168) }}
+          style={{ left: toWorldPct(journeyMilestones[0].buildingWorldX) }}
         >
-          <UniversityBuilding active={activeMilestoneIndex === 1} />
+          <VocationalSchoolBuilding active={activeMilestoneIndex === 0} />
         </div>
 
-        {/* MILESTONE 03: GDGOC UNESA Creative Studio */}
+        {/* MILESTONE 02: Lab Akselerasi Mojokerto Office */}
         <div
           className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] z-10 -translate-x-1/2"
-          style={{ left: toWorldPct(234) }}
+          style={{ left: toWorldPct(journeyMilestones[1].buildingWorldX) }}
         >
-          <CreativeStudioBuilding active={activeMilestoneIndex === 2} />
+          <OfficeBuilding active={activeMilestoneIndex === 1} />
+        </div>
+
+        {/* MILESTONE 03: Universitas Negeri Surabaya (UNESA) */}
+        <div
+          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] z-10 -translate-x-1/2"
+          style={{ left: toWorldPct(journeyMilestones[2].buildingWorldX) }}
+        >
+          <UniversityBuilding active={activeMilestoneIndex === 2} />
+        </div>
+
+        {/* MILESTONE 04: GDGOC UNESA Creative Studio */}
+        <div
+          className="pointer-events-none absolute bottom-[44px] sm:bottom-[48px] z-10 -translate-x-1/2"
+          style={{ left: toWorldPct(journeyMilestones[3].buildingWorldX) }}
+        >
+          <CreativeStudioBuilding active={activeMilestoneIndex === 3} />
         </div>
 
         {/* Character Track (moves horizontally along the ground inside worldTrackRef) */}
@@ -528,7 +640,7 @@ export function JourneyEnvironment({
       {/* Parallax Layer 4: Foreground Grass Tufts (1.15x speed, subtle depth) */}
       <div
         ref={fgRef}
-        className="pointer-events-none absolute bottom-[4px] left-0 hidden md:flex w-[290%] items-end justify-around will-change-transform"
+        className="pointer-events-none absolute bottom-[4px] left-0 hidden md:flex w-[320%] items-end justify-around will-change-transform"
         aria-hidden="true"
       >
         {[12, 31, 49, 68, 86].map((idx) => (

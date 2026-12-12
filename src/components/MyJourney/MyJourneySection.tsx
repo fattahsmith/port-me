@@ -33,16 +33,10 @@ function lerp(a: number, b: number, t: number): number {
  */
 function sampleJourneyAtProgress(p: number): FrameSample {
   const { startWorldX, startCameraX } = JOURNEY_WORLD_CONFIG;
-  const m0 = journeyMilestones[0];
-  const m1 = journeyMilestones[1];
-  const m2 = journeyMilestones[2];
+  const startWalkAt = 0.10;
 
-  const cam0 = 24;
-  const cam1 = 88;
-  const cam2 = JOURNEY_WORLD_CONFIG.endCameraX;
-
-  // 0.00 -> 0.05: Starting idle area
-  if (p < 0.05) {
+  // 0.00 -> startWalkAt: Starting idle area near school entrance
+  if (p < startWalkAt) {
     return {
       cameraX: startCameraX,
       charWorldX: startWorldX,
@@ -52,71 +46,45 @@ function sampleJourneyAtProgress(p: number): FrameSample {
     };
   }
 
-  // 0.05 -> 0.22: Walk from start to Milestone 01
-  if (p < m0.scrollRange[0]) {
-    const t = (p - 0.05) / (m0.scrollRange[0] - 0.05);
-    return {
-      cameraX: lerp(startCameraX, cam0, t),
-      charWorldX: lerp(startWorldX, m0.worldX, t),
-      milestoneIndex: -1,
-      inWalkZone: true,
-      showOutro: false,
-    };
+  for (let i = 0; i < journeyMilestones.length; i++) {
+    const m = journeyMilestones[i];
+    const prevCameraX = i === 0 ? startCameraX : journeyMilestones[i - 1].cameraX;
+    const prevWorldX = i === 0 ? startWorldX : journeyMilestones[i - 1].worldX;
+    const walkStart = i === 0 ? startWalkAt : journeyMilestones[i - 1].scrollRange[1];
+
+    // Walking segment toward milestone i
+    if (p < m.scrollRange[0]) {
+      const span = Math.max(0.001, m.scrollRange[0] - walkStart);
+      const t = (p - walkStart) / span;
+      return {
+        cameraX: lerp(prevCameraX, m.cameraX, t),
+        charWorldX: lerp(prevWorldX, m.worldX, t),
+        milestoneIndex: -1,
+        inWalkZone: true,
+        showOutro: false,
+      };
+    }
+
+    // Dwell plateau at milestone i
+    if (p <= m.scrollRange[1] || i === journeyMilestones.length - 1) {
+      const isLast = i === journeyMilestones.length - 1;
+      return {
+        cameraX: m.cameraX,
+        charWorldX: m.worldX,
+        milestoneIndex: i,
+        inWalkZone: false,
+        showOutro: isLast && p >= 0.92,
+      };
+    }
   }
 
-  // 0.22 -> 0.36: Milestone 01 Dwell Plateau
-  if (p <= m0.scrollRange[1]) {
-    return {
-      cameraX: cam0,
-      charWorldX: m0.worldX,
-      milestoneIndex: 0,
-      inWalkZone: false,
-      showOutro: false,
-    };
-  }
-
-  // 0.36 -> 0.55: Walk from Milestone 01 to Milestone 02
-  if (p < m1.scrollRange[0]) {
-    const t = (p - m0.scrollRange[1]) / (m1.scrollRange[0] - m0.scrollRange[1]);
-    return {
-      cameraX: lerp(cam0, cam1, t),
-      charWorldX: lerp(m0.worldX, m1.worldX, t),
-      milestoneIndex: -1,
-      inWalkZone: true,
-      showOutro: false,
-    };
-  }
-
-  // 0.55 -> 0.69: Milestone 02 Dwell Plateau
-  if (p <= m1.scrollRange[1]) {
-    return {
-      cameraX: cam1,
-      charWorldX: m1.worldX,
-      milestoneIndex: 1,
-      inWalkZone: false,
-      showOutro: false,
-    };
-  }
-
-  // 0.69 -> 0.85: Walk from Milestone 02 to Milestone 03
-  if (p < m2.scrollRange[0]) {
-    const t = (p - m1.scrollRange[1]) / (m2.scrollRange[0] - m1.scrollRange[1]);
-    return {
-      cameraX: lerp(cam1, cam2, t),
-      charWorldX: lerp(m1.worldX, m2.worldX, t),
-      milestoneIndex: -1,
-      inWalkZone: true,
-      showOutro: false,
-    };
-  }
-
-  // 0.85 -> 1.00: Milestone 03 Dwell Plateau + Outro
+  const last = journeyMilestones[journeyMilestones.length - 1];
   return {
-    cameraX: cam2,
-    charWorldX: m2.worldX,
-    milestoneIndex: 2,
+    cameraX: last.cameraX,
+    charWorldX: last.worldX,
+    milestoneIndex: journeyMilestones.length - 1,
     inWalkZone: false,
-    showOutro: p >= 0.9,
+    showOutro: true,
   };
 }
 
@@ -166,9 +134,9 @@ export function MyJourneySection() {
       const worldXPercent = -(sample.cameraX / W) * 100;
       const charXPercent =
         ((sample.charWorldX - JOURNEY_WORLD_CONFIG.startWorldX) / W) * 100;
-      const hillsXPercent = -(sample.cameraX * 0.25);
+      const hillsXPercent = -(sample.cameraX * 0.22);
       const cloudsXPercent = -(sample.cameraX * 0.14);
-      const fgXPercent = -(sample.cameraX * 0.36);
+      const fgXPercent = -(sample.cameraX * 0.25);
 
       const dur = quick ? 0 : 0.22;
 
@@ -365,7 +333,7 @@ export function MyJourneySection() {
       className={
         reduceMotion
           ? "relative scroll-mt-[5.5rem] border-b-[2.5px] border-border bg-background py-12 md:py-16"
-          : "relative scroll-mt-[5.5rem] border-b-[2.5px] border-border bg-background h-[165svh] md:h-[195vh]"
+          : "relative scroll-mt-[5.5rem] border-b-[2.5px] border-border bg-background h-[200svh] md:h-[240vh]"
       }
     >
       {/* Sticky Single-Viewport Scene Container */}

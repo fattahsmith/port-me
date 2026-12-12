@@ -15,6 +15,11 @@ const accentMap: Record<
   MilestoneAccent,
   { badge: string; tag: string; dot: string }
 > = {
+  sky: {
+    badge: "bg-[#9fd8ff] text-[#111111]",
+    tag: "bg-[#9fd8ff]/25 text-foreground border-border/35",
+    dot: "bg-[#9fd8ff]",
+  },
   lime: {
     badge: "bg-lime text-foreground",
     tag: "bg-lime/25 text-foreground border-border/35",
@@ -60,7 +65,7 @@ export function JourneyMilestone({
           Scroll to Walk Through Each Chapter
         </h3>
         <p className="mt-1.5 text-xs leading-relaxed text-foreground/80">
-          Follow the adventure from my first web development internship to university and community leadership.
+          Follow the adventure from my high school software engineering roots to university and community leadership.
         </p>
         {onJumpToFirst ? (
           <button
@@ -122,6 +127,11 @@ export function JourneyMilestone({
         <p className="mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-purple">
           {milestone.organization}
         </p>
+        {milestone.major ? (
+          <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
+            Major: {milestone.major}
+          </p>
+        ) : null}
         {milestone.focus ? (
           <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
             Focus: {milestone.focus}

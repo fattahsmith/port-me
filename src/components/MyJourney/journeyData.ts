@@ -5,15 +5,16 @@ export type CharacterAnimState =
   | "celebrating"
   | "waving";
 
-export type MilestoneAccent = "lime" | "purple" | "pink";
+export type MilestoneAccent = "sky" | "lime" | "purple" | "pink";
 
 export interface JourneyMilestoneItem {
   id: string;
   number: string;
-  category: "INTERNSHIP" | "EDUCATION" | "ORGANIZATION";
+  category: "HIGH SCHOOL" | "INTERNSHIP" | "EDUCATION" | "ORGANIZATION";
   date: string;
   title: string;
   organization: string;
+  major?: string;
   focus?: string;
   description: string;
   keyAreas: string[];
@@ -25,9 +26,11 @@ export interface JourneyMilestoneItem {
   scrollTarget: number;
   /** Scroll progress range [start, end] where this milestone card & stop are active */
   scrollRange: [number, number];
-  /** Horizontal position in the 260%-wide pixel world (in stage-width %) */
+  /** Camera X position in stage-width % when stopped at this milestone */
+  cameraX: number;
+  /** Horizontal character position in the pixel world (in stage-width %) */
   worldX: number;
-  /** Building position in the 260%-wide pixel world (in stage-width %) */
+  /** Building position in the pixel world (in stage-width %) */
   buildingWorldX: number;
   /** Short label for the progress bar */
   shortLabel: string;
@@ -48,22 +51,50 @@ export const SPRITE_ASSET_PATHS: Record<CharacterAnimState, string> = {
 export const USE_IMAGE_SPRITES = false;
 
 export const JOURNEY_WORLD_CONFIG = {
-  /** Total world width relative to stage viewport (260 = 260%) */
-  worldWidthPercent: 260,
-  /** Starting character X in stage-width % */
+  /** Total world width relative to stage viewport (330 = 330%) */
+  worldWidthPercent: 330,
+  /** Starting character X in stage-width % (near the school entrance) */
   startWorldX: 14,
   /** Starting camera X in stage-width % */
   startCameraX: 0,
   /** Final camera X in stage-width % */
-  endCameraX: 152,
+  endCameraX: 230,
   /** Final character X in stage-width % */
-  endWorldX: 214,
+  endWorldX: 286,
 } as const;
 
 export const journeyMilestones: JourneyMilestoneItem[] = [
   {
-    id: "internship",
+    id: "high-school",
     number: "01",
+    category: "HIGH SCHOOL",
+    date: "2023 - 2026",
+    title: "Software Engineering Student",
+    organization: "SMK Telekomunikasi Darul Ulum Jombang",
+    major: "Rekayasa Perangkat Lunak (RPL)",
+    description:
+      "Started my journey in technology at SMK Telekomunikasi Darul Ulum Jombang, majoring in Software Engineering (RPL). This is where I developed my first interest in programming, web development, and software engineering.",
+    keyAreas: [
+      "Programming Fundamentals",
+      "Web Development",
+      "HTML, CSS, and JavaScript",
+      "Database Fundamentals",
+      "Software Development",
+    ],
+    speechBubble: "This is where my journey in technology began!",
+    arrivalAnim: "waving",
+    accent: "sky",
+    isOngoing: false,
+    scrollTarget: 0.21,
+    scrollRange: [0.15, 0.27],
+    cameraX: 20,
+    worldX: 74,
+    buildingWorldX: 96,
+    shortLabel: "2023 SMK RPL",
+  },
+  {
+    id: "internship",
+    number: "02",
     category: "INTERNSHIP",
     date: "June 2025 - September 2025",
     title: "Junior Web Developer & Web Designer",
@@ -80,15 +111,16 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     arrivalAnim: "waving",
     accent: "lime",
     isOngoing: false,
-    scrollTarget: 0.28,
-    scrollRange: [0.22, 0.36],
-    worldX: 76,
-    buildingWorldX: 98,
+    scrollTarget: 0.46,
+    scrollRange: [0.40, 0.52],
+    cameraX: 90,
+    worldX: 144,
+    buildingWorldX: 166,
     shortLabel: "2025 Internship",
   },
   {
     id: "education",
-    number: "02",
+    number: "03",
     category: "EDUCATION",
     date: "2026 - Present",
     title: "D4 Manajemen Informatika Student",
@@ -106,15 +138,16 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     arrivalAnim: "celebrating",
     accent: "purple",
     isOngoing: true,
-    scrollTarget: 0.62,
-    scrollRange: [0.55, 0.69],
-    worldX: 144,
-    buildingWorldX: 168,
+    scrollTarget: 0.71,
+    scrollRange: [0.65, 0.77],
+    cameraX: 160,
+    worldX: 214,
+    buildingWorldX: 236,
     shortLabel: "2026 UNESA",
   },
   {
     id: "organization",
-    number: "03",
+    number: "04",
     category: "ORGANIZATION",
     date: "October 2026 - Present",
     title: "Core Team: Academy HIPSTER",
@@ -133,11 +166,11 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     arrivalAnim: "celebrating",
     accent: "pink",
     isOngoing: true,
-    scrollTarget: 0.93,
-    scrollRange: [0.85, 1.0],
-    worldX: 212,
-    buildingWorldX: 234,
+    scrollTarget: 0.94,
+    scrollRange: [0.89, 1.0],
+    cameraX: 230,
+    worldX: 286,
+    buildingWorldX: 308,
     shortLabel: "2026 GDGOC",
   },
 ];
-

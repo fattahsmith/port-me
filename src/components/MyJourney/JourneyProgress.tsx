@@ -12,6 +12,7 @@ interface JourneyProgressProps {
 }
 
 const activeBgMap = {
+  sky: "bg-[#9fd8ff] text-[#111111]",
   lime: "bg-lime text-foreground",
   purple: "bg-purple text-white",
   pink: "bg-pink text-foreground",
@@ -37,8 +38,8 @@ export function JourneyProgress({
         />
       </div>
 
-      {/* Three milestone markers */}
-      <div className="mt-2.5 grid grid-cols-3 gap-2 sm:gap-4">
+      {/* Milestone markers */}
+      <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {milestones.map((m, idx) => {
           const isActive = activeMilestoneIndex === idx;
           const isVisited = activeMilestoneIndex > idx;
