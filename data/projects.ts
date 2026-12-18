@@ -184,7 +184,7 @@ export const projects: Project[] = [
     published: true,
     cover: "/images/projects/ui1.png",
     prototypeUrl:
-      "https://www.figma.com/design/aJHnQDvNMh2f6C52iGjfZU/ai-application-ui?node-id=0-1&t=cG9daxzfXhKn7XDh-1",
+      "https://www.figma.com/proto/aJHnQDvNMh2f6C52iGjfZU/ai-application-ui?node-id=8-374&p=f&viewport=519%2C507%2C0.15&t=GMCSMvn0pil1oPWk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=97%3A537&show-proto-sidebar=1&page-id=0%3A1",
     role: "UI/UX Designer",
     projectYear: "2024",
     caseStudy: {
@@ -459,6 +459,122 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "bersama-disaster-response",
+    slug: "bersama-disaster-response-app",
+    title: "Bersama: Indonesia Disaster Response",
+    description:
+      "A civic collaboration mobile platform helping disaster-affected communities across Indonesia with real-time disaster updates, donations, and verified volunteer coordination.",
+    category: "UI/UX DESIGN",
+    tags: ["Figma", "Mobile UI", "UI/UX Design", "Prototyping"],
+    published: true,
+    cover: "/images/projects/bersama.jpg",
+    prototypeUrl:
+      "https://www.figma.com/proto/0bEQ6955xTd1xkvTSg607r/uinic?t=ogUXZelFhoVGrhvI-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2195%3A539&node-id=2005-1973&page-id=0%3A1",
+    role: "UI/UX Designer",
+    projectYear: "2026",
+    caseStudy: {
+      sections: [
+        {
+          id: "overview",
+          type: "text",
+          number: "01",
+          heading: "Overview",
+          subtitle: "Civic collaboration for national disaster response",
+          body: [
+            "Bersama (Bersama Bisa Bekerja Sama) is a civic collaboration mobile platform designed to help disaster-affected communities across Indonesia through transparent donations, volunteer registration, and real-time disaster updates.",
+            "The interface brings together emergency monitoring, community action, and verified civil networks into a cohesive mobile-first experience tailored for rapid response.",
+          ],
+          displayOrder: 0,
+        },
+        {
+          id: "the-problem",
+          type: "text",
+          number: "02",
+          heading: "The Problem",
+          subtitle: "Fragmented disaster updates and volunteer coordination",
+          body: [
+            "During emergencies across Indonesia, critical updates on active disasters, urgent supply needs, and open volunteer command posts are frequently scattered across unverified social feeds and chat threads.",
+            "Citizens looking to donate or join relief efforts need a trustworthy, centralized platform where verified communities and urgent field needs are easy to locate and act upon.",
+          ],
+          displayOrder: 1,
+        },
+        {
+          id: "project-goals",
+          type: "bullet-list",
+          number: "03",
+          heading: "Project Goals",
+          subtitle: "Core product and UX objectives",
+          bulletPoints: [
+            "Deliver real-time visibility into active disasters (Bencana Aktif) and urgent field needs (Kebutuhan Mendesak)",
+            "Connect citizens with verified volunteer posts and active relief communities (Open Relawan & Posko)",
+            "Build trust through clear verification cues (Jaringan Sipil Terverifikasi) and transparent status badges",
+            "Organize core flows cleanly across five intuitive tabs: Beranda, Peta, Aksi, Dampak, and Profil",
+            "Provide an interactive Figma prototype covering onboarding, monitoring, and volunteer action flows",
+          ],
+          displayOrder: 2,
+        },
+        {
+          id: "key-screens",
+          type: "text",
+          number: "04",
+          heading: "Key Screens & Flow",
+          subtitle: "From identity to real-time relief action",
+          body: [
+            "01 / Splash Screen introduces the Bersama hand-and-heart emblem and its verified civil network identity, setting a calm yet dependable tone from first launch.",
+            "02 / Beranda serves as the central monitoring hub with global disaster search, the 'Tanya Bersama, Bergerak Bersama' assistant entry point, active disaster cards, and urgent needs.",
+            "03 / Aksi streamlines volunteer mobilization with distance and category filters, active community cards, and one-tap registration ('Daftar Sekarang') to join nearby relief posts.",
+          ],
+          displayOrder: 3,
+        },
+        {
+          id: "final-ui",
+          type: "gallery",
+          number: "05",
+          heading: "Final UI Design",
+          subtitle: "High-fidelity mobile screens",
+          images: [
+            {
+              src: "/images/projects/bersama.jpg",
+              alt: "Bersama disaster response mobile app showcase showing Splash Screen, Beranda, and Aksi screens",
+              caption:
+                "Overview of Bersama mobile screens: Splash Screen, Beranda disaster monitor, and Aksi volunteer hub",
+            },
+          ],
+          displayOrder: 4,
+        },
+        {
+          id: "technology-stack",
+          type: "tech-stack",
+          number: "06",
+          heading: "Tools Used",
+          subtitle: "Design and prototyping stack",
+          techStack: [
+            "Figma",
+            "Mobile UI",
+            "Design Systems",
+            "User Flows",
+            "Prototyping",
+          ],
+          displayOrder: 5,
+        },
+        {
+          id: "outcome",
+          type: "outcome",
+          number: "07",
+          heading: "Outcome & Learnings",
+          subtitle: "Design takeaways",
+          body: [
+            "Designing for emergency collaboration highlighted how important clear visual hierarchy, high-contrast status pills, and verification indicators are when users need to act quickly and trust the source.",
+            "Structuring the app around immediate situational awareness (Beranda) and direct community mobilization (Aksi) keeps both donors and volunteers focused on actionable relief.",
+          ],
+          highlight:
+            "Combining real-time disaster cards with verified volunteer post discovery creates a single trusted bridge between awareness and action.",
+          displayOrder: 6,
+        },
+      ],
+    },
+  },
+  {
     id: "redesign-jago",
     slug: "redesign-jago-web",
     title: "Redesign Jago Web",
@@ -469,7 +585,7 @@ export const projects: Project[] = [
     published: true,
     cover: "/images/projects/jago.png",
     prototypeUrl:
-      "https://www.figma.com/design/G67cgm0S1OVpFIDw2d1V4T/Redesign-Jago-Web",
+      "https://www.figma.com/proto/G67cgm0S1OVpFIDw2d1V4T/Redesign-Jago-Web?t=IQkTxgAtCkrZfOnU-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&node-id=24-30&page-id=0%3A1",
     role: "UI/UX Designer",
     projectYear: "2024",
     caseStudy: {
@@ -575,7 +691,7 @@ export const projects: Project[] = [
     published: true,
     cover: "/images/projects/web4.png",
     prototypeUrl:
-      "https://www.figma.com/design/cpj2a5va7okR04rGBp5gPW/Ticketing-App",
+      "https://www.figma.com/proto/cpj2a5va7okR04rGBp5gPW/Ticketing-App?node-id=3-479&viewport=523%2C496%2C0.11&t=BHRU7DtMbYgjJaDi-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=341%3A657&show-proto-sidebar=1&page-id=0%3A1",
     role: "UI/UX Designer",
     projectYear: "2024",
     caseStudy: {
@@ -657,111 +773,7 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    id: "mrt-lrt-tracking",
-    slug: "mrt-lrt-tracking",
-    title: "MRT & LRT Ticket Booking",
-    description:
-      "Mobile application design for MRT and LRT ticket booking featuring real-time live tracking of trains.",
-    category: "UI/UX DESIGN",
-    tags: ["Figma", "Prototyping", "Visual Design"],
-    published: true,
-    cover: "/images/projects/web5.png",
-    prototypeUrl:
-      "https://www.figma.com/design/CCoPS4YucgwEdEIBHy2aoR/Untitled",
-    role: "UI/UX Designer",
-    projectYear: "2024",
-    caseStudy: {
-      sections: [
-        {
-          id: "overview",
-          type: "text",
-          number: "01",
-          heading: "Overview",
-          subtitle: "Real-time transit tracking and ticketing",
-          body: [
-            "A mobile application design for MRT and LRT ticket booking that features real-time live tracking of trains. The app allows commuters to purchase tickets, track train arrivals, and plan their journeys with up-to-the-minute accuracy.",
-          ],
-          displayOrder: 0,
-        },
-        {
-          id: "the-problem",
-          type: "text",
-          number: "02",
-          heading: "The Problem",
-          subtitle: "Unpredictable transit and ticket friction",
-          body: [
-            "Commuters face uncertainty about train arrival times and inconvenient ticket purchasing processes. The challenge was to combine real-time tracking with seamless ticket booking in a single, intuitive mobile app.",
-          ],
-          displayOrder: 1,
-        },
-        {
-          id: "project-goals",
-          type: "bullet-list",
-          number: "03",
-          heading: "Project Goals",
-          subtitle: "Design objectives",
-          bulletPoints: [
-            "Design a mobile-first ticket booking interface for MRT and LRT",
-            "Feature real-time live train tracking on an interactive map",
-            "Enable digital ticket purchase and QR-based entry",
-            "Provide journey planning with estimated arrival times",
-            "Prototype the core flows in Figma for user testing",
-          ],
-          displayOrder: 2,
-        },
-        {
-          id: "user-flow",
-          type: "text",
-          number: "04",
-          heading: "User Flow",
-          subtitle: "Core interaction journey",
-          body: [
-            "The user flow guides commuters from journey planning through ticket purchase to live tracking: select route → view schedule → purchase ticket → track train in real time → board with QR ticket.",
-            "Each step was designed to minimize friction, with clear visual feedback and large touch targets suitable for use while commuting.",
-          ],
-          displayOrder: 3,
-        },
-        {
-          id: "final-ui",
-          type: "gallery",
-          number: "05",
-          heading: "Final UI Design",
-          subtitle: "Key app screens",
-          images: [
-            {
-              src: "/images/projects/web5.png",
-              alt: "MRT and LRT tracking app interface design",
-              caption: "Live tracking screen with real-time train positions",
-            },
-          ],
-          displayOrder: 4,
-        },
-        {
-          id: "technology-stack",
-          type: "tech-stack",
-          number: "06",
-          heading: "Tools Used",
-          subtitle: "Design tools",
-          techStack: ["Figma", "Prototyping", "Visual Design", "Mobile UI"],
-          displayOrder: 5,
-        },
-        {
-          id: "outcome",
-          type: "outcome",
-          number: "07",
-          heading: "Outcome & Learnings",
-          subtitle: "Design takeaways",
-          body: [
-            "The design demonstrated how real-time data visualization can transform the transit experience. The live tracking feature proved to be the most valued by potential users in prototype testing.",
-          ],
-          highlight:
-            "Real-time live tracking was identified as the key differentiator that would drive user adoption of the digital ticketing app.",
-          displayOrder: 6,
-        },
-      ],
-    },
-  },
+ 
 ];
 
 export const viewAllProjectsUrl: string | undefined = undefined;

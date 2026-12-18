@@ -16,7 +16,7 @@ export const profile = {
   social: {
     instagram: "https://www.instagram.com/fathr_smith",
     whatsapp: "https://wa.me/+62895385294235",
-    linkedin: "https://www.linkedin.com/in/fattahsmith/",
+    linkedin: "https://www.linkedin.com/in/m-fattah-rifqy-smith/",
     github: "https://github.com/fattahsmith",
   },
   stats: {

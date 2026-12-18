@@ -1,0 +1,318 @@
+/* ============================================================================
+   Smith's Journey — Scoped Pixel Adventure Styles
+   Completely isolated from global portfolio styles & Pixel Companion.
+   ============================================================================ */
+
+.journey-stage {
+  /* Light mode minimal pixel palette */
+  --j-sky-top: #dceaf7;
+  --j-sky-bottom: #eff5fb;
+  --j-hill-far: #bfd3e0;
+  --j-hill-near: #9db9ca;
+  --j-cloud: #ffffff;
+  --j-cloud-shade: #d9e5f0;
+  --j-grass-top: #79a76e;
+  --j-grass-mid: #5d8a55;
+  --j-path: #e3dac4;
+  --j-path-edge: #c7bca3;
+  --j-soil: #4f463c;
+  --j-wall-light: #efebe2;
+  --j-wall-mid: #d5cfc2;
+  --j-wall-dark: #9c9589;
+  --j-roof: #4a4e5a;
+  --j-window: #a9d1e8;
+  --j-window-glow: #fff7d6;
+  --j-trunk: #7c5c43;
+  --j-leaf-light: #8bb87b;
+  --j-leaf-dark: #55814b;
+  --j-outline: #17171a;
+  --j-star-opacity: 0;
+  image-rendering: pixelated;
+}
+
+.dark .journey-stage {
+  /* Dark mode minimal dusk/night pixel palette */
+  --j-sky-top: #15192a;
+  --j-sky-bottom: #212942;
+  --j-hill-far: #222d46;
+  --j-hill-near: #2b3a59;
+  --j-cloud: #354363;
+  --j-cloud-shade: #28344f;
+  --j-grass-top: #3e6c4d;
+  --j-grass-mid: #2c5139;
+  --j-path: #34333d;
+  --j-path-edge: #26252e;
+  --j-soil: #19181f;
+  --j-wall-light: #353846;
+  --j-wall-mid: #292c38;
+  --j-wall-dark: #1f212b;
+  --j-roof: #1b1d26;
+  --j-window: #3a4f70;
+  --j-window-glow: #ffd97d;
+  --j-trunk: #594333;
+  --j-leaf-light: #4a7b5a;
+  --j-leaf-dark: #32573f;
+  --j-outline: #0d0d10;
+  --j-star-opacity: 0.85;
+}
+
+.journey-sky {
+  background: linear-gradient(180deg, var(--j-sky-top) 0%, var(--j-sky-bottom) 100%);
+  transition: background 0.35s ease;
+}
+
+/* ── Subtle drifting clouds ────────────────────────────────────────────────── */
+@keyframes journey-cloud-drift {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.journey-cloud-drift-slow {
+  animation: journey-cloud-drift 16s ease-in-out infinite;
+}
+
+.journey-cloud-drift-med {
+  animation: journey-cloud-drift 11s ease-in-out infinite reverse;
+}
+
+/* ── Character sprite animations (pixel-stepped) ───────────────────────────── */
+.journey-char {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  will-change: transform;
+}
+
+.journey-char-flip {
+  transition: transform 0.14s steps(2);
+}
+
+/* 1. Idle: subtle breathing + periodic eye blink */
+@keyframes j-idle-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes j-eye-blink {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  92%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.journey-char[data-state="idle"] .j-body-group {
+  animation: j-idle-breathe 2.2s steps(2) infinite;
+}
+
+.journey-char[data-state="idle"] .j-eyes,
+.journey-char[data-state="looking"] .j-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: j-eye-blink 4.2s infinite;
+}
+
+/* 2. Walking: alternating legs + opposing arms + crisp body bob */
+@keyframes j-walk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes j-leg-a {
+  0%,
+  100% {
+    transform: translateX(-2px) translateY(0);
+  }
+  25% {
+    transform: translateX(0) translateY(-1.5px);
+  }
+  50% {
+    transform: translateX(2px) translateY(0);
+  }
+  75% {
+    transform: translateX(0) translateY(-0.5px);
+  }
+}
+
+@keyframes j-leg-b {
+  0%,
+  100% {
+    transform: translateX(2px) translateY(0);
+  }
+  25% {
+    transform: translateX(0) translateY(-0.5px);
+  }
+  50% {
+    transform: translateX(-2px) translateY(0);
+  }
+  75% {
+    transform: translateX(0) translateY(-1.5px);
+  }
+}
+
+@keyframes j-arm-a {
+  0%,
+  100% {
+    transform: translateX(1.5px) translateY(0);
+  }
+  50% {
+    transform: translateX(-1.5px) translateY(-0.5px);
+  }
+}
+
+@keyframes j-arm-b {
+  0%,
+  100% {
+    transform: translateX(-1.5px) translateY(0);
+  }
+  50% {
+    transform: translateX(1.5px) translateY(-0.5px);
+  }
+}
+
+.journey-char[data-state="walking"] .j-body-group {
+  animation: j-walk-bob 0.34s steps(2) infinite;
+}
+.journey-char[data-state="walking"] .j-leg-left {
+  animation: j-leg-a 0.44s steps(4) infinite;
+}
+.journey-char[data-state="walking"] .j-leg-right {
+  animation: j-leg-b 0.44s steps(4) infinite;
+}
+.journey-char[data-state="walking"] .j-arm-left {
+  animation: j-arm-a 0.44s steps(2) infinite;
+}
+.journey-char[data-state="walking"] .j-arm-right {
+  animation: j-arm-b 0.44s steps(2) infinite;
+}
+
+/* 3. Looking: subtle head tilt & upward-right glance toward landmark */
+@keyframes j-look-head {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35%,
+  75% {
+    transform: translate(1.2px, -0.8px);
+  }
+}
+
+.journey-char[data-state="looking"] .j-head-group {
+  animation: j-look-head 1.8s steps(2) infinite;
+}
+
+/* 4. Celebrating: joyful small hop + raised hands + sparkle */
+@keyframes j-celebrate-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-7px);
+  }
+  55% {
+    transform: translateY(-1px);
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes j-sparkle-pop {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.journey-char[data-state="celebrating"] .j-rig {
+  animation: j-celebrate-hop 0.95s steps(4) infinite;
+}
+.journey-char[data-state="celebrating"] .j-arm-left {
+  transform: translate(-1px, -4px);
+}
+.journey-char[data-state="celebrating"] .j-arm-right {
+  transform: translate(1px, -4px);
+}
+.journey-char[data-state="celebrating"] .j-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: j-sparkle-pop 0.95s steps(2) infinite;
+}
+
+/* 5. Waving: friendly greeting arm wave */
+@keyframes j-wave-arm {
+  0%,
+  100% {
+    transform: translate(1px, -4px) rotate(0deg);
+  }
+  50% {
+    transform: translate(2px, -5px) rotate(-18deg);
+  }
+}
+
+.journey-char[data-state="waving"] .j-arm-right {
+  transform-box: fill-box;
+  transform-origin: 10% 80%;
+  animation: j-wave-arm 0.48s steps(2) infinite;
+}
+
+/* ── Speech Bubble ─────────────────────────────────────────────────────────── */
+@keyframes j-bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.journey-speech-bubble {
+  animation: j-bubble-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Pause nonessential animations when browser tab is inactive ────────────── */
+.journey-paused *,
+.journey-paused *::before,
+.journey-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ── Reduced motion compliance ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .journey-stage *,
+  .journey-stage *::before,
+  .journey-stage *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

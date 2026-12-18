@@ -1,0 +1,95 @@
+/* ============================================================================
+   Living Contact Section - Scoped Animations & Effects
+   ============================================================================ */
+
+@keyframes contact-marching-ants {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.contact-marching-rect {
+  animation: contact-marching-ants 1.1s linear infinite;
+}
+
+@keyframes contact-float-pink {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes contact-float-lime {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(10px) scale(1.05);
+  }
+}
+
+.contact-shape-pink {
+  animation: contact-float-pink 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.contact-shape-lime {
+  animation: contact-float-lime 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes contact-grid-sweep {
+  0% {
+    transform: translate3d(-20%, -15%, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(25%, 20%, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-20%, -15%, 0);
+    opacity: 0.45;
+  }
+}
+
+.contact-grid-glow-sweep {
+  background: radial-gradient(
+    circle at center,
+    rgba(199, 255, 77, 0.16) 0%,
+    rgba(255, 127, 163, 0.12) 40%,
+    transparent 72%
+  );
+  animation: contact-grid-sweep 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes contact-arrow-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+.contact-arrow-drift {
+  animation: contact-arrow-float 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-marching-rect,
+  .contact-shape-pink,
+  .contact-shape-lime,
+  .contact-grid-glow-sweep,
+  .contact-arrow-drift {
+    animation: none !important;
+  }
+}
+
