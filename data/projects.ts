@@ -681,6 +681,138 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "duitku-finance-app",
+    slug: "duitku-finance-app",
+    title: "Duitku — Finance Tracker App",
+    description:
+      "Mobile UI/UX design for Duitku, an AI-powered personal finance app that helps users track expenses with manual entry, receipt scanning, an AI chatbot, and smart spending notifications.",
+    category: "UI/UX DESIGN",
+    tags: ["Figma", "Mobile UI", "UI/UX Design", "Fintech", "Prototyping"],
+    featured: true,
+    published: true,
+    cover: "/images/projects/duitku-placeholder.svg", // replace with /images/projects/duitku.png after saving the actual screenshot
+    prototypeUrl:
+      "https://www.figma.com/proto/zFAe4wILaHk5UfkQQ80wGt/Mobile-Design---Aplikasi-Manajemen-Keuangan?node-id=10-18&p=f&viewport=-1450%2C-144%2C0.8&t=ByVdlGb0Vjhzd0sG-1&scaling=contain&content-scaling=responsive&starting-point-node-id=8%3A13&page-id=0%3A1",
+    role: "UI/UX Designer",
+    projectYear: "2026",
+    caseStudy: {
+      sections: [
+        {
+          id: "overview",
+          type: "text",
+          number: "01",
+          heading: "Overview",
+          subtitle: "AI-powered personal finance management for everyone",
+          body: [
+            "Duitku (Pegang Kendali Atas Uangmu) is a mobile UI/UX design for a smart personal finance application that combines manual transaction logging, AI-driven receipt scanning, and a conversational financial assistant into one cohesive experience.",
+            "The design tackles a common problem in personal finance: users know they overspend but lack a frictionless tool to track it in real time. Duitku removes that friction with one-tap entry, automatic receipt parsing, and an AI chatbot that surfaces spending insights proactively.",
+          ],
+          displayOrder: 0,
+        },
+        {
+          id: "the-problem",
+          type: "text",
+          number: "02",
+          heading: "The Problem",
+          subtitle: "Finance tracking is tedious — so users stop doing it",
+          body: [
+            "Most finance apps demand too much manual effort: users must categorize every transaction, remember to log cash purchases, and interpret charts on their own. The result is app abandonment within days.",
+            "Existing apps also lack a conversational layer — users can see their data but cannot ask questions like 'Where did most of my money go this week?' or 'Am I on track with my budget?' without manually analyzing the numbers themselves.",
+          ],
+          displayOrder: 1,
+        },
+        {
+          id: "project-goals",
+          type: "bullet-list",
+          number: "03",
+          heading: "Project Goals",
+          subtitle: "What Duitku set out to solve",
+          bulletPoints: [
+            "Make daily expense logging as fast as a single tap",
+            "Automate receipt entry with AI-powered scan-to-transaction flow",
+            "Provide a conversational AI chatbot (Teman Keuangan) for spending questions",
+            "Surface proactive spending alerts and notifications before users go over budget",
+            "Design a mobile-first cash flow dashboard that is immediately readable at a glance",
+            "Keep the visual language clean, modern, and trust-building for a fintech context",
+          ],
+          displayOrder: 2,
+        },
+        {
+          id: "key-screens",
+          type: "text",
+          number: "04",
+          heading: "Key Screens & Flow",
+          subtitle: "From onboarding to real-time cash flow",
+          body: [
+            "01 / Onboarding — Introduces Duitku's value proposition with the tagline 'Catat, scan struk, dan ngobrol dengan AI' and a prominent 'Mulai Sekarang' CTA, setting clear expectations before sign-up.",
+            "02 / Dashboard (Beranda) — The main hub shows Total Saldo, today's remaining budget, an income vs. expense split (Pemasukan / Pengeluaran), a weekly cash flow sparkline (Arus Kas Minggu Ini), and the most recent transactions with merchant icons — all visible above the fold.",
+            "03 / AI Chatbot (Teman Keuangan) — A conversational panel where users ask free-text questions about their finances. The AI surfaces weekly spending summaries, flags unusual categories, and suggests actionable savings tips in natural language.",
+          ],
+          displayOrder: 3,
+        },
+        {
+          id: "design-system",
+          type: "text",
+          number: "05",
+          heading: "Design System",
+          subtitle: "Visual language built for trust and clarity",
+          body: [
+            "The palette uses a deep forest green (#1A2E1A) background with a vibrant lime accent (#C5F135) for primary actions — a combination that signals growth, money, and modernity without the clinical sterility of typical banking UIs.",
+            "Typography is set in a clean sans-serif with high-contrast white body text on the dark surface, ensuring the numbers — the most important element on a finance dashboard — are always legible at a glance.",
+            "Cards use subtle rounded corners and a slightly lighter surface tint to create depth without heavy shadows, keeping the interface feeling light and fast.",
+          ],
+          displayOrder: 4,
+        },
+        {
+          id: "final-ui",
+          type: "gallery",
+          number: "06",
+          heading: "Final UI Design",
+          subtitle: "High-fidelity mobile screens",
+          images: [
+            {
+              src: "/images/projects/duitku.png",
+              alt: "Duitku finance app — Onboarding, Dashboard, and AI Chatbot screens on mobile",
+              caption:
+                "Three core screens: Onboarding (01), Cash Flow Dashboard (02), and AI Financial Chatbot (03)",
+            },
+          ],
+          displayOrder: 5,
+        },
+        {
+          id: "technology-stack",
+          type: "tech-stack",
+          number: "07",
+          heading: "Tools Used",
+          subtitle: "Design and prototyping stack",
+          techStack: [
+            "Figma",
+            "Mobile UI",
+            "Design Systems",
+            "Prototyping",
+            "User Flows",
+            "Fintech UI",
+          ],
+          displayOrder: 6,
+        },
+        {
+          id: "outcome",
+          type: "outcome",
+          number: "08",
+          heading: "Outcome & Learnings",
+          subtitle: "Design takeaways",
+          body: [
+            "Duitku demonstrated that the most important design decision in a finance app is information density — showing the right numbers at exactly the right moment, with zero extra taps required.",
+            "Integrating a conversational AI layer alongside traditional dashboards revealed a new interaction pattern: users who resist charts will still engage with their spending when they can ask a plain-language question and get a direct answer.",
+          ],
+          highlight:
+            "Combining receipt scanning, AI chat, and proactive notifications into one app reduces the daily effort of finance tracking from minutes to seconds — which is what drives long-term habit formation.",
+          displayOrder: 7,
+        },
+      ],
+    },
+  },
+  {
     id: "travel-ticketing",
     slug: "travel-ticketing-app",
     title: "Ticketing App",
