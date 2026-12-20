@@ -14,6 +14,9 @@ export interface JourneyMilestoneItem {
   date: string;
   title: string;
   organization: string;
+  logoSrc?: string;
+  logoAlt: string;
+  logoInitials: string;
   major?: string;
   focus?: string;
   description: string;
@@ -71,6 +74,9 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     date: "2023 - 2026",
     title: "Software Engineering Student",
     organization: "SMK Telekomunikasi Darul Ulum Jombang",
+    logoSrc: "/images/journey/smk-telkom-du.jpg",
+    logoAlt: "SMK Telekomunikasi Darul Ulum Jombang official logo",
+    logoInitials: "SMK",
     major: "Rekayasa Perangkat Lunak (RPL)",
     description:
       "Started my journey in technology at SMK Telekomunikasi Darul Ulum Jombang, majoring in Software Engineering (RPL). This is where I developed my first interest in programming, web development, and software engineering.",
@@ -99,6 +105,9 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     date: "June 2025 - September 2025",
     title: "Junior Web Developer & Web Designer",
     organization: "Lab Akselerasi Mojokerto",
+    logoSrc: "/images/journey/lab-akselerasi.jpg",
+    logoAlt: "Lab Akselerasi Mojokerto official logo",
+    logoInitials: "LA",
     description:
       "Started my professional journey through an internship at Lab Akselerasi Mojokerto, gaining practical experience in web development and web design.",
     keyAreas: [
@@ -125,6 +134,9 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     date: "2026 - Present",
     title: "D4 Manajemen Informatika Student",
     organization: "Universitas Negeri Surabaya (UNESA)",
+    logoSrc: "/images/journey/unesa.jpg",
+    logoAlt: "Universitas Negeri Surabaya (UNESA) official logo",
+    logoInitials: "UN",
     description:
       "Continuing my academic journey at Universitas Negeri Surabaya, majoring in Applied Informatics Management while developing my technical knowledge and problem-solving skills.",
     keyAreas: [
@@ -152,6 +164,9 @@ export const journeyMilestones: JourneyMilestoneItem[] = [
     date: "October 2026 - Present",
     title: "Core Team: Academy HIPSTER",
     organization: "Google Developer Groups on Campus (GDGOC) UNESA",
+    logoSrc: "/images/journey/gdgoc-unesa.jpg",
+    logoAlt: "Google Developer Groups on Campus (GDGOC) UNESA official logo",
+    logoInitials: "GDG",
     focus: "UI/UX & Product Design",
     description:
       "Becoming part of the Core Team Academy HIPSTER at GDGOC UNESA, focusing on UI/UX and Product Design while contributing to collaborative learning and design development.",

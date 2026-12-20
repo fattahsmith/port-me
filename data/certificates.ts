@@ -138,3 +138,52 @@ export function getGalleryCertificates(): Certificate[] {
   const featured = getFeaturedCertificate();
   return certificates.filter((c) => c.id !== featured.id);
 }
+
+/** Parse a 4-digit year from an issueDate string. Returns null if unparseable. */
+export function parseIssueYear(issueDate?: string): number | null {
+  if (!issueDate) return null;
+  const match = issueDate.match(/\b(20\d{2})\b/);
+  return match ? parseInt(match[1], 10) : null;
+}
+
+export type YearGroup = {
+  year: number | null; // null = "Other"
+  label: string;
+  certificates: Certificate[];
+};
+
+/** Group certificates by issue year, newest first. Undated fall into year=null. */
+export function groupByYear(certs: Certificate[]): YearGroup[] {
+  const map = new Map<number | null, Certificate[]>();
+
+  for (const cert of certs) {
+    const year = parseIssueYear(cert.issueDate);
+    const bucket = map.get(year) ?? [];
+    bucket.push(cert);
+    map.set(year, bucket);
+  }
+
+  // Sort: known years descending, null last
+  const sorted = Array.from(map.entries()).sort(([a], [b]) => {
+    if (a === null) return 1;
+    if (b === null) return -1;
+    return b - a;
+  });
+
+  return sorted.map(([year, certs]) => ({
+    year,
+    label: year !== null ? String(year) : "Other",
+    certificates: certs,
+  }));
+}
+
+/** All distinct filter values present in the certificate list */
+export const certificateFilters = [
+  "ALL",
+  "PROFESSIONAL",
+  "INTERNSHIP",
+  "COMPETITION",
+  "BOOTCAMP",
+] as const;
+
+export type CertificateFilter = (typeof certificateFilters)[number];

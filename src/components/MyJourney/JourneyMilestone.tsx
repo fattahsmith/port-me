@@ -1,6 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { JourneyMilestoneItem, MilestoneAccent } from "./journeyData";
 
@@ -9,6 +11,11 @@ interface JourneyMilestoneProps {
   showOutro: boolean;
   onJumpToFirst?: () => void;
   variant: "desktop-overlay" | "mobile-panel";
+}
+
+const emptySubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(emptySubscribe, () => true, () => false);
 }
 
 const accentMap: Record<
@@ -21,7 +28,7 @@ const accentMap: Record<
     dot: "bg-[#9fd8ff]",
   },
   lime: {
-    badge: "bg-lime text-foreground",
+    badge: "bg-lime text-[#111111]",
     tag: "bg-lime/25 text-foreground border-border/35",
     dot: "bg-lime",
   },
@@ -31,11 +38,87 @@ const accentMap: Record<
     dot: "bg-purple",
   },
   pink: {
-    badge: "bg-pink text-foreground",
+    badge: "bg-pink text-[#111111]",
     tag: "bg-pink/25 text-foreground border-border/35",
     dot: "bg-pink",
   },
 };
+
+function InstitutionLogoBadge({
+  milestone,
+  shouldReduceMotion,
+}: {
+  milestone: JourneyMilestoneItem;
+  shouldReduceMotion: boolean;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const showTooltip = hovered || focused;
+
+  return (
+    <motion.div
+      key={`logo-${milestone.id}`}
+      initial={
+        shouldReduceMotion ? false : { opacity: 0, scale: 0.78, y: 6 }
+      }
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : {
+              type: "spring",
+              stiffness: 360,
+              damping: 20,
+              mass: 0.8,
+            }
+      }
+      className="relative shrink-0"
+    >
+      <button
+        type="button"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        aria-label={milestone.organization}
+        className={cn(
+          "group/logo relative flex h-14 w-14 md:h-16 md:w-16 items-center justify-center overflow-hidden rounded-md border-[2px] border-border bg-white shadow-[3px_3px_0_0_var(--shadow)] transition-all duration-200 focus-brutal cursor-pointer",
+          !shouldReduceMotion &&
+            "hover:-translate-y-0.5 hover:-rotate-3 hover:scale-105 hover:shadow-[5px_5px_0_0_var(--shadow)]"
+        )}
+      >
+        {milestone.logoSrc && !imgFailed ? (
+          <Image
+            src={milestone.logoSrc}
+            alt={milestone.logoAlt}
+            fill
+            sizes="(max-width: 768px) 56px, 64px"
+            className="object-contain p-1"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
+            {milestone.logoInitials}
+          </span>
+        )}
+      </button>
+
+      {/* Organization Name Tooltip on Hover & Keyboard Focus */}
+      <div
+        role="tooltip"
+        className={cn(
+          "pointer-events-none absolute left-0 top-[calc(100%+6px)] z-40 w-max max-w-[240px] border-[2px] border-border bg-card px-2 py-1 font-mono text-[10px] font-bold text-foreground shadow-[2px_2px_0_0_var(--shadow)] transition-all duration-150",
+          showTooltip
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-1"
+        )}
+      >
+        {milestone.organization}
+      </div>
+    </motion.div>
+  );
+}
 
 export function JourneyMilestone({
   milestone,
@@ -43,6 +126,9 @@ export function JourneyMilestone({
   onJumpToFirst,
   variant,
 }: JourneyMilestoneProps) {
+  const reduceMotion = useReducedMotion();
+  const isClient = useIsClient();
+  const shouldReduceMotion = isClient && Boolean(reduceMotion);
   const isOverlay = variant === "desktop-overlay";
 
   if (!milestone) {
@@ -71,7 +157,7 @@ export function JourneyMilestone({
           <button
             type="button"
             onClick={onJumpToFirst}
-            className="mt-3 inline-flex min-h-11 items-center border-[2px] border-border bg-lime px-3.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground brutal-shadow-sm transition-transform hover:-translate-y-0.5 focus-brutal"
+            className="mt-3 inline-flex min-h-11 items-center border-[2px] border-border bg-lime px-3.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] brutal-shadow-sm transition-transform hover:-translate-y-0.5 focus-brutal"
           >
             Start at Milestone 01
           </button>
@@ -83,12 +169,19 @@ export function JourneyMilestone({
   const accent = accentMap[milestone.accent];
 
   return (
-    <article
+    <motion.article
       key={milestone.id}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+      }
       className={cn(
-        "theme-transition brutal-border bg-card text-foreground transition-opacity duration-300",
+        "theme-transition brutal-border bg-card text-foreground",
         isOverlay
-          ? "pointer-events-auto w-[360px] lg:w-[410px] p-4 lg:p-5 brutal-shadow"
+          ? "pointer-events-auto w-[380px] lg:w-[440px] p-4 lg:p-5 brutal-shadow"
           : "w-full p-4 brutal-shadow-sm"
       )}
       aria-live="polite"
@@ -119,28 +212,34 @@ export function JourneyMilestone({
         </time>
       </div>
 
-      {/* Role & Organization */}
-      <div className="mt-3">
-        <h3 className="text-base font-bold uppercase leading-snug lg:text-lg">
-          {milestone.title}
-        </h3>
-        <p className="mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-purple">
-          {milestone.organization}
-        </p>
-        {milestone.major ? (
-          <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
-            Major: {milestone.major}
+      {/* Institutional Logo + Role & Organization Header */}
+      <div className="mt-3 flex items-start gap-3.5">
+        <InstitutionLogoBadge
+          milestone={milestone}
+          shouldReduceMotion={shouldReduceMotion}
+        />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-bold uppercase leading-snug lg:text-lg">
+            {milestone.title}
+          </h3>
+          <p className="mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-purple">
+            {milestone.organization}
           </p>
-        ) : null}
-        {milestone.focus ? (
-          <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
-            Focus: {milestone.focus}
-          </p>
-        ) : null}
+          {milestone.major ? (
+            <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
+              Major: {milestone.major}
+            </p>
+          ) : null}
+          {milestone.focus ? (
+            <p className="mt-0.5 font-mono text-[10px] uppercase text-foreground/75">
+              Focus: {milestone.focus}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {/* Description */}
-      <p className="mt-2.5 text-xs leading-relaxed text-foreground/85">
+      <p className="mt-3 text-xs leading-relaxed text-foreground/85">
         {milestone.description}
       </p>
 
@@ -165,7 +264,6 @@ export function JourneyMilestone({
           &ldquo;The journey continues...&rdquo;
         </p>
       ) : null}
-    </article>
+    </motion.article>
   );
 }
-

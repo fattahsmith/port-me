@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { useReducedMotion } from "framer-motion";
@@ -31,10 +31,13 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const isClient = useIsClient();
   const reduceMotion = useReducedMotion();
+  const isTransitioningRef = useRef(false);
   const isDark = isClient && resolvedTheme === "dark";
   const shouldReduceMotion = isClient && Boolean(reduceMotion);
 
   const toggle = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (isTransitioningRef.current) return;
+
     const nextIsDark = !isDark;
     const nextTheme = nextIsDark ? "dark" : "light";
     const doc = document as DocumentWithViewTransition;
@@ -58,6 +61,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     );
 
     const root = document.documentElement;
+    isTransitioningRef.current = true;
     root.classList.add("theme-switching");
 
     try {
@@ -91,6 +95,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       setTheme(nextTheme);
     } finally {
       root.classList.remove("theme-switching");
+      isTransitioningRef.current = false;
     }
   };
 
@@ -99,7 +104,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       type="button"
       onClick={toggle}
       className={cn(
-        "theme-transition flex h-11 w-11 shrink-0 items-center justify-center brutal-border bg-card focus-brutal hover:bg-lime/30",
+        "group/theme theme-transition flex h-11 w-11 shrink-0 items-center justify-center brutal-border bg-card focus-brutal hover:bg-lime/30",
         className
       )}
       aria-label={
@@ -110,7 +115,13 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
           : "Toggle theme"
       }
     >
-      <span className="relative flex h-5 w-5 items-center justify-center">
+      <span
+        className={cn(
+          "relative flex h-5 w-5 items-center justify-center",
+          !shouldReduceMotion &&
+            "transition-transform duration-200 group-hover/theme:rotate-12 group-hover/theme:scale-105"
+        )}
+      >
         <Sun
           className={cn(
             "absolute h-5 w-5",

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const helloText = "HELLO WORLD!";
@@ -49,17 +48,6 @@ export function AnimatedHeadline() {
 
   return (
     <div className="relative mx-auto max-w-5xl text-center">
-      {!reduceMotion ? (
-        <motion.div
-          className="pointer-events-none absolute -right-2 top-0 hidden text-purple md:block lg:-right-6"
-          animate={{ y: [0, 8, 0], x: [0, 4, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-          aria-hidden
-        >
-          <ArrowDownRight className="h-10 w-10 stroke-[2.5]" />
-        </motion.div>
-      ) : null}
-
       <h1 className="text-[clamp(2.75rem,11vw,7.75rem)] font-bold uppercase leading-[0.92] tracking-tight">
         <span className="block text-foreground">
           <StaggeredLine text={helloText} />

@@ -688,9 +688,8 @@ export const projects: Project[] = [
       "Mobile UI/UX design for Duitku, an AI-powered personal finance app that helps users track expenses with manual entry, receipt scanning, an AI chatbot, and smart spending notifications.",
     category: "UI/UX DESIGN",
     tags: ["Figma", "Mobile UI", "UI/UX Design", "Fintech", "Prototyping"],
-    featured: true,
     published: true,
-    cover: "/images/projects/duitku-placeholder.svg", // replace with /images/projects/duitku.png after saving the actual screenshot
+    cover: "/images/projects/duitku.png", // replace with /images/projects/duitku.png after saving the actual screenshot
     prototypeUrl:
       "https://www.figma.com/proto/zFAe4wILaHk5UfkQQ80wGt/Mobile-Design---Aplikasi-Manajemen-Keuangan?node-id=10-18&p=f&viewport=-1450%2C-144%2C0.8&t=ByVdlGb0Vjhzd0sG-1&scaling=contain&content-scaling=responsive&starting-point-node-id=8%3A13&page-id=0%3A1",
     role: "UI/UX Designer",
