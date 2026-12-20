@@ -1,14 +1,16 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ShieldCheck, Award } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ShieldCheck, Award, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
   certificates,
   getFeaturedCertificate,
   getGalleryCertificates,
+  type Certificate,
+  type CertificateCategory,
 } from "@/data/certificates";
 import { CertificateCard } from "@/components/ui/CertificateCard";
 import { Button } from "@/components/ui/Button";
@@ -25,6 +27,167 @@ function isPlaceholder(value?: string): boolean {
   return !value || value.startsWith("[");
 }
 
+// ─── Reusable featured lightbox (simpler than CertificateCard's — no zoom) ──
+
+const categoryAccent: Record<CertificateCategory, string> = {
+  PROFESSIONAL: "bg-purple text-white",
+  INTERNSHIP: "bg-lime text-[#111111]",
+  BOOTCAMP: "bg-card text-foreground border-[2px] border-border",
+  COMPETITION: "bg-pink text-[#111111]",
+};
+
+function FeaturedLightbox({
+  certificate,
+  onClose,
+  triggerRef,
+}: {
+  certificate: Certificate;
+  onClose: () => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const reduceMotion = useReducedMotion();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const [zoomed, setZoomed] = useState(false);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => closeRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(id);
+      triggerRef.current?.focus();
+    };
+  }, [triggerRef]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const modal = closeRef.current?.closest("[role='dialog']");
+        if (!modal) return;
+        const focusable = Array.from(
+          modal.querySelectorAll<HTMLElement>(
+            "button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])"
+          )
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  const hasVerify =
+    Boolean(certificate.verificationUrl) && !isPlaceholder(certificate.verificationUrl);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Featured certificate: ${certificate.title}`}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      <motion.div
+        className="absolute inset-0 bg-foreground/70 backdrop-blur-[3px]"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="relative z-10 flex w-full max-w-3xl flex-col brutal-border brutal-shadow-lg bg-card"
+        initial={reduceMotion ? false : { scale: 0.94, y: 16, opacity: 0 }}
+        animate={{ scale: 1, y: 0, opacity: 1 }}
+        exit={{ scale: 0.96, y: 10, opacity: 0 }}
+        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between border-b-[2.5px] border-border px-5 py-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={cn(
+                "px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest border-[2px] border-border",
+                categoryAccent[certificate.category]
+              )}
+            >
+              {certificate.category}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-foreground/60">
+              {certificate.organization}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setZoomed((z) => !z)}
+              className="flex h-9 w-9 items-center justify-center brutal-border bg-background text-foreground focus-brutal transition-all duration-150 hover:bg-lime/40 hover:-translate-y-0.5"
+              aria-label={zoomed ? "Zoom out" : "Zoom in"}
+            >
+              {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+            </button>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              className="flex h-9 w-9 items-center justify-center brutal-border bg-lime focus-brutal transition-all duration-150 hover:-translate-y-0.5"
+              aria-label="Close certificate preview"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        {/* Image */}
+        <div className={cn("relative bg-lime/8 overflow-hidden", zoomed ? "max-h-[80vh] overflow-auto" : "aspect-[4/3]")}>
+          <motion.div
+            className={cn("relative", zoomed ? "h-auto w-full" : "absolute inset-0")}
+            animate={reduceMotion ? {} : { scale: zoomed ? 1.5 : 1 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            style={zoomed ? { transformOrigin: "top center" } : undefined}
+          >
+            {zoomed ? (
+              <div className="relative w-full" style={{ aspectRatio: "4/3" }}>
+                <Image src={certificate.image!} alt={certificate.title} fill className="object-contain" sizes="90vw" priority />
+              </div>
+            ) : (
+              <Image src={certificate.image!} alt={`${certificate.title} — full view`} fill className="object-contain" sizes="90vw" priority />
+            )}
+          </motion.div>
+        </div>
+        {/* Footer */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-[2.5px] border-border px-5 py-4">
+          <div className="min-w-0">
+            <p className="truncate font-bold uppercase leading-snug">{certificate.title}</p>
+            {!isPlaceholder(certificate.issueDate) && (
+              <p className="mt-0.5 font-mono text-[10px] text-foreground/60">Issued {certificate.issueDate}</p>
+            )}
+          </div>
+          {hasVerify && certificate.verificationUrl && (
+            <Button href={certificate.verificationUrl} external variant="purple" className="shrink-0">
+              VERIFY CREDENTIAL ↗
+            </Button>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function Certificates() {
   const reduceMotion = useReducedMotion();
   const isClient = useIsClient();
@@ -37,6 +200,11 @@ export function Certificates() {
   const hasVerify =
     Boolean(featured.verificationUrl) &&
     !isPlaceholder(featured.verificationUrl);
+
+  // Featured lightbox state
+  const [featuredOpen, setFeaturedOpen] = useState(false);
+  const featuredTriggerRef = useRef<HTMLButtonElement>(null);
+  const closeFeatured = useCallback(() => setFeaturedOpen(false), []);
 
   return (
     <section
@@ -88,25 +256,53 @@ export function Certificates() {
               "lg:grid-cols-12"
             )}
           >
-            {/* Image panel */}
-            <div
+            {/* Image panel — clickable to open lightbox */}
+            <button
+              ref={featuredTriggerRef}
+              type="button"
+              onClick={() => featured.image && setFeaturedOpen(true)}
+              disabled={!featured.image}
+              aria-label={featured.image ? `Open full preview of ${featured.title}` : undefined}
+              aria-haspopup={featured.image ? "dialog" : undefined}
               className={cn(
-                "relative overflow-hidden border-b-[2.5px] border-border bg-lime/10 grid-paper",
-                "aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[340px] lg:border-b-0 lg:border-r-[2.5px]"
+                "relative overflow-hidden border-b-[2.5px] border-border bg-lime/10 grid-paper text-left focus-brutal",
+                "aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[340px] lg:border-b-0 lg:border-r-[2.5px]",
+                featured.image ? "cursor-pointer" : "cursor-default"
               )}
             >
               {featured.image ? (
-                <Image
-                  src={featured.image}
-                  alt={`${featured.title} certificate`}
-                  fill
-                  priority
-                  className={cn(
-                    "object-cover transition-transform duration-500 ease-out",
-                    !shouldReduceMotion && "group-hover:scale-[1.03]"
-                  )}
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                />
+                <>
+                  <Image
+                    src={featured.image}
+                    alt={`${featured.title} certificate`}
+                    fill
+                    priority
+                    className={cn(
+                      "object-cover transition-transform duration-500 ease-out",
+                      !shouldReduceMotion && "group-hover:scale-[1.03]"
+                    )}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                  />
+                  {/* Hover overlay */}
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-0 flex items-center justify-center bg-foreground/0 transition-colors duration-250",
+                      !shouldReduceMotion && "group-hover:bg-foreground/30"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "brutal-border border-[2px] bg-lime px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#111111]",
+                        "translate-y-2 opacity-0 transition-all duration-250 ease-out",
+                        !shouldReduceMotion &&
+                          "group-hover:translate-y-0 group-hover:opacity-100"
+                      )}
+                    >
+                      VIEW FULL CERTIFICATE ↗
+                    </span>
+                  </div>
+                </>
               ) : (
                 <div className="flex h-full items-center justify-center">
                   <Award className="h-16 w-16 text-foreground/20" aria-hidden="true" />
@@ -119,7 +315,7 @@ export function Certificates() {
                   FEATURED CREDENTIAL
                 </span>
               </div>
-            </div>
+            </button>
 
             {/* Content panel */}
             <div className="flex flex-col justify-between p-6 md:p-8 lg:col-span-5 lg:p-10">
@@ -238,6 +434,18 @@ export function Certificates() {
         </motion.div>
 
       </div>
+
+      {/* ── Featured lightbox ─────────────────────────────────────── */}
+      <AnimatePresence>
+        {featuredOpen && featured.image && (
+          <FeaturedLightbox
+            key="featured-lightbox"
+            certificate={featured}
+            onClose={closeFeatured}
+            triggerRef={featuredTriggerRef}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
